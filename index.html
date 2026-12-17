@@ -2419,13 +2419,13 @@ async function exportPDF(btn,only,scope='all'){
         if(!all.length)T('No vendors yet.',M,y,{f:'L',size:10,color:C.mut});
         for(const v of all){
           if(vCat(v)!==lastCat){lastCat=vCat(v);need(40,'Vendors');y+=2;T(lastCat,M,y+2,{f:'D',size:16});y+=6;hr(M,PW-M,y);y+=8}
-          const im=(v.images||[])[0]?await memoImg(v.images[0],'square'):null;const th=im?22:0;need(Math.max(th,20)+6,'Vendors');
+          const im=(v.images||[])[0]?await memoImg(v.images[0],'square'):null;const th=im?22:0;need(Math.max(th,20)+22,'Vendors');
           const tx=im?M+th+5:M;if(im)doc.addImage(im.data,'JPEG',M,y-3,th,th);
           caps(vCat(v),tx,y,{size:6.4});T(v.name||'Unnamed vendor',tx,y+6,{f:'D',size:14});
           T(v.status||'Shortlisted',PW-M,y,{f:'M',size:7.5,color:C.mut,align:'right'});
           if(!nc&&(vQuote(v)||vPaid(v))){T(pm(vQuote(v)),PW-M,y+6,{f:'R',size:11,align:'right'});if(vPaid(v))T(`paid ${pm(vPaid(v))}, owing ${pm(Math.max(0,vQuote(v)-vPaid(v)))}`,PW-M,y+10.5,{f:'L',size:7.5,color:C.mut,align:'right'})}
-          let yy=y+10.5;const meta=[dayNames(v.days),v.phone,v.link].filter(Boolean).join('  ·  ');if(meta){T(wrap(meta,PW-M-tx-55,'L',8)[0],tx,yy,{f:'L',size:8,color:C.mut});yy+=4}
-          if(v.notes){wrap(v.notes,PW-M-tx-55,'L',8).slice(0,2).forEach(l=>{T(l,tx,yy,{f:'L',size:8});yy+=3.8})}
+          let yy=y+10.5;const mw=PW-M-tx-(nc?4:58);const dline=(v.days||[]).map(x=>chName(x)).join(', ');if(dline){wrap(dline,mw,'L',8).slice(0,3).forEach(l=>{T(l,tx,yy,{f:'L',size:8,color:C.mut});yy+=3.8})}const cline=[v.phone,v.link].filter(Boolean).join('   ');if(cline){wrap(cline,mw,'L',8).slice(0,2).forEach(l=>{T(l,tx,yy,{f:'R',size:8});yy+=3.8})}yy+=.4;
+          if(v.notes){wrap(v.notes,mw,'L',8).slice(0,5).forEach(l=>{T(l,tx,yy,{f:'L',size:8});yy+=3.8})}
           y=Math.max(yy,y+th)+5;hr(M,PW-M,y-2);y+=5;
         }
         footer();
